@@ -1,0 +1,1 @@
+Download your puzzle input at https://adventofcode.com/2026/day/<n>/input
