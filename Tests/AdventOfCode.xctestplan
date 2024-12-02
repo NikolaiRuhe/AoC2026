@@ -1,0 +1,28 @@
+{
+  "configurations" : [
+    {
+      "id" : "41F59EA2-08FD-4478-AD7D-2B36B7C19952",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:",
+      "identifier" : "AoC2026",
+      "name" : "AoC2026"
+    }
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "AoC2026",
+        "name" : "AoC2026"
+      }
+    }
+  ],
+  "version" : 1
+}
