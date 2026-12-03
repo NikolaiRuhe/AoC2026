@@ -11,10 +11,8 @@ extension RandomAccessCollection where Self: MutableCollection, Element: RandomA
     var rowIndices: Range<Int> { startIndex ..< endIndex }
     var colIndices: Range<Int> { 0 ..< (first?.count ?? 0) }
 
-    var coordinates: some Sequence<Coord> {
-        rowIndices.lazy.flatMap { row in
-            colIndices.map { col in Coord(row: row, col: col) }
-        }
+    var coordinates: CoordRect {
+        CoordRect(rowWidth: first?.count ?? 0, colHeight: count)
     }
 
     var transposed: [[Element.Element]] {
@@ -24,6 +22,10 @@ extension RandomAccessCollection where Self: MutableCollection, Element: RandomA
         precondition(allSatisfy { $0.count == horizontal.count })
 
         return horizontal.map { h in vertical.map { v in self[v][h] } }
+    }
+
+    var isSquare: Bool {
+        allSatisfy { $0.count == self.count }
     }
 
     func render(transform: (Coord, Element.Element) -> Character) -> String {
@@ -47,10 +49,8 @@ extension RandomAccessCollection where Self: MutableCollection, Element: StringP
     var rowIndices: Range<Int> { startIndex ..< endIndex }
     var colIndices: Range<Int> { 0 ..< (first?.count ?? 0) }
 
-    var coordinates: some Sequence<Coord> {
-        rowIndices.lazy.flatMap { row in
-            colIndices.map { col in Coord(row: row, col: col) }
-        }
+    var coordinates: CoordRect {
+        CoordRect(rowWidth: first?.count ?? 0, colHeight: count)
     }
 
     var transposed: [String] {
